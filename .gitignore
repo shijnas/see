@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build & compiled outputs
+out/
+dist/
+build/
+*.egg-info/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Output files
+backend/data/outputs/*
+!backend/data/outputs/.gitkeep
+backend/data/cache/*
+backend/data/temp/*
+*.db-shm
+*.db-wal
+
+# Environment & IDE
+.env
+.idea/
+.vscode/
+
+# Archive files
+*.zip
+*.rar

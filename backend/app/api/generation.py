@@ -71,6 +71,7 @@ class TaskStatusResponse(BaseModel):
 @router.post("/", response_model=GenerateResponse)
 async def submit_generation(request: GenerateRequest):
     """Submit a new video generation task to the queue."""
+    print("Generate endpoint called")
 
     # Enhance prompt if requested
     enhanced_prompt = request.prompt
@@ -105,6 +106,8 @@ async def submit_generation(request: GenerateRequest):
             "project_id": request.project_id,
         },
     )
+
+    print(f"Task Created: {task.id}")
 
     return GenerateResponse(
         task_id=task.id,

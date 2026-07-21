@@ -34,6 +34,7 @@ class GenerationPipeline:
         Execute a generation task.
         Returns dict with output_path and thumbnail_path.
         """
+        print(f"Pipeline Started for task: {task.id}")
         params = task.params or {}
         width = params.get("width", 832)
         height = params.get("height", 480)

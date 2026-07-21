@@ -49,7 +49,7 @@ export const RightPanel: React.FC = () => {
       try {
         const res = await fetchApi<any>(`/api/generate/${store.activeTaskId}`);
         if (res) {
-          if (res.status === 'processing') {
+          if (res.status === 'processing' || res.status === 'queued') {
             store.setIsGenerating(true);
             store.setSteps(res.current_step, res.total_steps || 30);
           } else if (res.status === 'completed') {
